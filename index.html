@@ -65,16 +65,16 @@ section{padding:54px 22px;text-align:center;position:relative}
 .wax:active,.seal:active{transform:scale(.95)}
 .vn{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;color:var(--crim);line-height:1.25;letter-spacing:.03em}
 /* hero */
-#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 18px 40px;overflow:hidden}
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 12px 40px;overflow:hidden}
 .dust{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px 2px rgba(197,160,89,.7);animation:flt linear infinite}
 @keyframes flt{from{transform:translateY(40px);opacity:0}20%{opacity:1}to{transform:translateY(-120px);opacity:0}}
-.archw{position:relative;width:min(100%,330px);aspect-ratio:300/430;margin:16px auto 20px}
+.archw{position:relative;width:min(100%,440px);aspect-ratio:360/470;margin:16px auto 24px}
 .archw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .archw svg>path{fill:none;stroke:var(--gold);stroke-width:1.1;stroke-dasharray:1500;stroke-dashoffset:1500}
 .go .archw svg>path{animation:draw 3.2s .6s cubic-bezier(.5,0,.2,1) forwards}.go .archw svg>path+path{animation-delay:1s}
 @keyframes draw{to{stroke-dashoffset:0}}
 .archw .fill{fill:rgba(255,253,249,.85);stroke:none;stroke-dasharray:none;stroke-dashoffset:0}
-.arin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 30px 40px;gap:2px}
+.arin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:86px 10px 62px;gap:6px}
 .nm{font-family:'Noto Serif Bengali';font-weight:700;font-size:30px;line-height:1.5;color:var(--crim)}
 .nm .ch{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(8px)}
 .go .nm .ch{animation:chin .9s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(2s + var(--i)*45ms)}
@@ -249,7 +249,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;background:#fff7
 .mapcard span{font-size:13.5px;color:#6b5a3a}
 .mapcard em{font-style:normal;margin-top:8px;padding:8px 18px;border-radius:99px;background:#7a1520;color:#f6e3a8;font-size:14px}
 
-.nm{font-size:28px;text-wrap:balance}.nm .wd{display:inline-block;white-space:nowrap}
+.nm{font-size:var(--nmfs,24px);white-space:nowrap;width:max-content;max-width:none}.nm .wd{display:inline-block;white-space:nowrap}
 .scr{position:relative;width:min(100%,340px);height:200px;margin:16px auto;border:1px solid var(--gold);border-radius:18px;background:radial-gradient(circle at 50% 0,#fffdf8,#f6eddb);box-shadow:0 0 0 4px var(--base),0 0 0 5px rgba(197,160,89,.6);overflow:hidden}
 .scr-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;color:var(--crim)}
 .scr-in b{font-family:'Noto Serif Bengali';font-size:15.5px;line-height:1.7}.scr-in small{font-size:12.5px;color:#6b5a3a;line-height:1.6}
@@ -292,6 +292,22 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;background:#fff7
 .thx .du{color:var(--crim);font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:16px}
 .thx .sg2{color:var(--gold2);font-size:14.5px}
 @media (prefers-reduced-motion:reduce){.tw{animation:none;opacity:.45}.thx,.bform.on{animation:none}}
+
+/* quiet scroll cue + faint sparkles */
+.swipe{position:absolute;left:50%;bottom:13px;width:110px;margin-left:-55px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.go .swipe.gone{opacity:0;transition-delay:0s;transition-duration:.6s}
+.swipe .lbl{font-family:'Noto Serif Bengali';font-size:11.5px;line-height:1.2;letter-spacing:.14em;color:var(--gold2);opacity:.8}
+/* gesture cue: golden-ratio sizes (hand 28x45, travel 21, ripple 13), one loop = phi^3 s, lift-off at 61.8% */
+.swipe .st{position:relative;width:28px;height:66px}
+.swipe .hand{position:absolute;left:0;bottom:0;width:28px;height:45px;overflow:visible;filter:drop-shadow(0 3px 4px rgba(122,19,24,.16));animation:hand 4.236s cubic-bezier(.45,0,.2,1) infinite}
+.swipe .tr{position:absolute;left:11px;top:3px;width:1px;height:21px;background:linear-gradient(180deg,rgba(197,160,89,0),rgba(197,160,89,.75));transform-origin:50% 100%;opacity:0;animation:trail 4.236s cubic-bezier(.45,0,.2,1) infinite}
+.swipe .rp{position:absolute;left:11px;top:24px;width:13px;height:13px;margin:-6.5px 0 0 -6px;border-radius:50%;border:1px solid var(--gold);opacity:0;animation:ripple 4.236s ease-out infinite}
+@keyframes hand{0%{opacity:0;transform:translateY(6px) scale(1)}10%{opacity:.95;transform:translateY(0) scale(1)}17%{transform:translateY(1px) scale(.94)}23%{opacity:.95;transform:translateY(0) scale(.94)}61.8%{opacity:.95;transform:translateY(-21px) scale(1)}76%,100%{opacity:0;transform:translateY(-21px) scale(1)}}
+@keyframes trail{0%,20%{opacity:0;transform:scaleY(0)}28%{opacity:.9}61.8%{opacity:.7;transform:scaleY(1)}78%,100%{opacity:0;transform:scaleY(1)}}
+@keyframes ripple{0%,15%{opacity:0;transform:scale(.4)}20%{opacity:.8}46%,100%{opacity:0;transform:scale(2.4)}}
+.spk{position:absolute;width:var(--z,7px);height:var(--z,7px);left:var(--x);top:var(--y);background:linear-gradient(135deg,#e9d196,#C5A059);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;pointer-events:none;animation:twk var(--d,5.5s) ease-in-out var(--l,0s) infinite}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.35) rotate(0)}50%{opacity:.8;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.swipe .hand,.swipe .tr,.swipe .rp,.spk{animation:none}.swipe .tr,.swipe .rp{opacity:0}.swipe .hand{opacity:.9}}
 </style>
 </head>
 <body class="lock">
@@ -326,21 +342,20 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;background:#fff7
  <div class="hd fade" style="font-size:17px;color:var(--gold2)">আলহামদুলিল্লাহ</div>
  
  <div class="archw">
-  <svg viewBox="0 0 300 430" aria-hidden="true">
-   <path class="fill" d="M20 430V190C20 120 70 70 150 8c80 62 130 112 130 182v240z"/>
-   <path d="M20 430V190C20 120 70 70 150 8c80 62 130 112 130 182v240"/>
-   <path d="M32 430V192C32 128 78 80 150 26c72 54 118 102 118 166v238" style="stroke-opacity:.7"/>
-   <circle cx="150" cy="8" r="3" style="fill:#C5A059;stroke:none;stroke-dasharray:none;stroke-dashoffset:0"/>
-   
+  <svg viewBox="0 0 360 470" aria-hidden="true">
+   <path class="fill" d="M16 470V222C16 146 82 88 180 8c98 80 164 138 164 214v248z"/>
+   <path d="M16 470V222C16 146 82 88 180 8c98 80 164 138 164 214v248"/>
+   <path d="M30 470V224C30 154 90 100 180 28c90 72 150 126 150 196v246" style="stroke-opacity:.7"/>
+   <circle cx="180" cy="8" r="3" style="fill:#C5A059;stroke:none;stroke-dasharray:none;stroke-dashoffset:0"/>
   </svg>
   <div class="arin">
-   <div class="nm" data-split>নূর-ঈ-হাসনাইন সারিখা</div>
+   <div class="nm" data-split>নূর-ঈ-হাসনাইন সারিখা (প্রীতি)</div>
    <div class="amp foil">ও</div>
    <div class="nm" data-split>মাহির চৌধুরী (প্রাপণ)</div>
   </div>
+  <div class="swipe fade" aria-hidden="true"><div class="st"><i class="tr"></i><i class="rp"></i><svg class="hand" viewBox="0 0 34 55" fill="none" stroke="#C5A059" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33V8.5a4 4 0 0 1 8 0V25.5c1.2-1.6 3.4-2 5-1 1.1-1.5 3.4-1.8 4.9-.6 1.9-.9 4 0 4.6 2.4V40c0 5-2.6 9.6-5.6 13H14.2c-2.4-2.8-4.6-6.4-6.6-10.6l-3.9-7.8c-.9-1.8.9-3.9 2.9-3.2 1.5.5 2.9 1.5 3.4 2.6z" fill="#FFFDF9" fill-opacity=".94"/><path d="M19 25.5v5.2M24 24.6v6.2M28.9 24v6.6" opacity=".55"/></svg></div><span class="lbl">নিচে স্ক্রল করুন</span></div>
  </div>
  <span class="pill fade">শুভ রুখসাহ অনুষ্ঠান</span>
- <div class="hint fade">নিচে স্ক্রল করুন ⌄</div>
 </section>
 
 <!-- 2 LETTER -->
@@ -348,8 +363,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;background:#fff7
  <div class="frm letter rv" data-frm>
   <h2 class="reveal-h">দাওয়াতনামা</h2><i class="orn" data-orn></i>
   <p class="cap">জনাব/জনাবা,<br>আসসালামু আলাইকুম,</p>
-  <p>আসছে ১৯ ডিসেম্বর ২০২৬, রোজ শনিবার, আমাদের একমাত্র কন্যা নূর-ঈ-হাসনাইন সারিখার সাথে মাহির চৌধুরী (প্রাপণ) এর ‘রুখসাহ’ অনুষ্ঠানে আপনি/আপনার পরিবারকে নিমন্ত্রণ করছি।</p>
-  <p>আপনি/আপনাদের উপস্থিতি ও দোয়া একান্তভাবে কাম্য।</p>
+  <p>আসছে ১৯ ডিসেম্বর ২০২৬, রোজ শনিবার, আমাদের একমাত্র কন্যা নূর-ঈ-হাসনাইন সারিখা (প্রীতি) ও মাহির চৌধুরী (প্রাপণ)-এর ‘রুখসাহ’ অনুষ্ঠানে আপনি/আপনার পরিবারকে নিমন্ত্রণ করছি।</p>
+  <p>আপনার/আপনাদের উপস্থিতি ও দোয়া একান্তভাবে কাম্য।</p>
  </div>
 </section>
 
@@ -381,7 +396,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;background:#fff7
    <path d="M84 92c6 12 26 12 32 0" stroke="#C5A059" stroke-width="3" fill="none"/><circle cx="100" cy="106" r="3.400" fill="#b3171f" stroke="#C5A059"/>
   </svg></div></div>
   <h3 class="en" style="font-style:normal">কনে</h3>
-  <h3 style="font-size:21px">নূর-ঈ-হাসনাইন সারিখা</h3><i class="orn" data-orn></i>
+  <h3 style="font-size:21px">নূর-ঈ-হাসনাইন সারিখা (প্রীতি)</h3><i class="orn" data-orn></i>
   <p class="row"><em>পিতা:</em> মোঃ রাগেব হাসনাইন (মাখন)</p>
   <p class="row"><em>মাতা:</em> উম্মে হাসনাত নূরানী ফেরদৌস (অনু)</p>
   <p class="row"><em>ঠিকানা:</em> ১৬৪ উত্তর ভাষানটেক, ঢাকা ক্যান্ট, ঢাকা-১২০৬</p>
@@ -437,7 +452,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;background:#fff7
   <div><b>শুভ রুখসাহ ও দোয়া</b><span>দুপুর ১.১৫ ঘটিকা</span></div>
   <div><b>প্রীতিভোজ</b><span>দুপুর ১.৩০ ঘটিকা</span></div>
  </div>
- <div class="badge rv"><span class="en">Dress Code</span><br><b>Traditional</b> (ঐতিহ্যবাহী পোশাক — শাড়ি ও পাঞ্জাবি)</div>
+ <div class="badge rv"><span class="en">Dress Code</span><br><b>Traditional</b> (ঐতিহ্যবাহী)<br><span style="display:block;margin-top:4px;font-size:14px;opacity:.85">শাড়ি, পাঞ্জাবি বা যেকোনো ঐতিহ্যবাহী পোশাক</span></div>
 </section>
 
 <!-- 6 VENUE -->
@@ -542,7 +557,7 @@ function tick(){let t=Math.max(0,T-Date.now());const s=Math.floor(t/1e3);
  $('m').textContent=bn(Math.floor(s%3600/60));$('s').textContent=bn(s%60)}
 tick();setInterval(tick,1000);
 // Calendar
-const TITLE='নূর-ঈ-হাসনাইন সারিখা ও মাহির চৌধুরী (প্রাপণ)-এর রুখসাহ অনুষ্ঠান';
+const TITLE='নূর-ঈ-হাসনাইন সারিখা (প্রীতি) ও মাহির চৌধুরী (প্রাপণ)-এর রুখসাহ অনুষ্ঠান';
 const LOC='Blue Moon Sky Garden Restaurant, Blue Moon Gram Tower (13th Floor), 167/24 ECB Chattar, Mirpur DOHS Link Road, Dhaka Cantonment, Dhaka-1206';
 $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE)+'&dates=20261219T073000Z/20261219T103000Z&location='+encodeURIComponent(LOC);
 $('ics').onclick=()=>{
@@ -623,6 +638,19 @@ function go(u){let w=null;try{w=window.open(u,'_blank')}catch(e){}
  copyTxt(u,'লিংক কপি হয়েছে — ব্রাউজারে পেস্ট করুন')}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.hasAttribute('download')||/^(tel:|mailto:|blob:|#)/.test(a.getAttribute('href')))return;e.preventDefault();go(a.href)});
 $('cpa').onclick=()=>copyTxt('Blue Moon Gram Tower, 167/24, ECB Chattar, Mirpur DOHS Link Road, Dhaka, Bangladesh, 1206','ঠিকানা কপি হয়েছে');
+
+// One-line names: scale font so the longest line fits inside the minar
+(()=>{const aw=document.querySelector('.archw');if(!aw)return;
+ function fit(){const els=[...aw.querySelectorAll('.nm')];aw.style.setProperty('--nmfs','30px');
+  const w=Math.max(...els.map(e=>e.getBoundingClientRect().width));if(!w)return;
+  const fs=Math.max(15,Math.min(30,30*(aw.clientWidth*.76)/w));aw.style.setProperty('--nmfs',(Math.floor(fs*10)/10)+'px')}
+ fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit)})();
+// A few faint twinkling stars around the minar
+(()=>{const aw=document.querySelector('.archw');if(!aw)return;
+ [[22,30,7,0,5.2],[78,26,9,1.6,6],[12,52,6,3.1,5.6],[90,56,7,.8,6.4],[38,17,6,2.4,5],[64,14,8,4,5.8],[8,78,7,1.2,6.2],[93,82,6,3.6,5.4]].forEach(([x,y,z,l,d])=>{const i=document.createElement('i');i.className='spk';i.style.cssText=`--x:${x}%;--y:${y}%;--z:${z}px;--l:${l}s;--d:${d}s`;aw.appendChild(i)})})();
+// Hide swipe hint once the guest starts scrolling
+(()=>{const sw=document.querySelector('.swipe');if(!sw)return;let on=false;
+ addEventListener('scroll',()=>{if(!on&&scrollY>30){on=true;sw.classList.add('gone')}},{passive:true})})();
 // ---------- Scroll polish ----------
 (()=>{const pr=$('prog'),aw=document.querySelector('.archw');addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=scrollY/Math.max(1,h.scrollHeight-innerHeight)*Math.min(480,innerWidth)+'px';},{passive:true})})();
 
